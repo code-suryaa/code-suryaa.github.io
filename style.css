@@ -699,7 +699,10 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 12px 22px;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
+  /* Keep the eyebrow line on its own depth layer, clear of the title */
+  transform: translateZ(18px);
+  transform-origin: left center;
 }
 
 .project-meta {
@@ -710,11 +713,15 @@ button:focus-visible {
 }
 
 .project-title {
+  /* inline-block + left origin: the 3D lift grows from the left edge
+     instead of expanding a full-width block over the card padding */
+  display: inline-block;
   font-size: clamp(2.2rem, 6vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  line-height: 1.05;
-  transform: translateZ(44px);
+  line-height: 1.12;
+  transform: translateZ(36px);
+  transform-origin: left center;
 }
 
 .project-tagline {
@@ -722,7 +729,8 @@ button:focus-visible {
   font-size: 1.18rem;
   font-weight: 600;
   color: var(--emerald-bright);
-  transform: translateZ(32px);
+  transform: translateZ(28px);
+  transform-origin: left center;
 }
 
 .project-text {
@@ -730,7 +738,8 @@ button:focus-visible {
   max-width: 760px;
   color: var(--paper-dim);
   font-size: 1.05rem;
-  transform: translateZ(24px);
+  transform: translateZ(20px);
+  transform-origin: left center;
 }
 
 .project-card .tag-list {
