@@ -1,138 +1,1117 @@
-/* ==========================================================================
-   surya.codes — Custom Styles & Animations (style.css)
-   ========================================================================== */
+/* ============================================================
+   surya.codes — portfolio styles
+   Dark premium agency look: ink background, deep emerald accent,
+   warm paper text. 3D is done with plain CSS transforms and a
+   small canvas animation in script.js — no libraries.
+   ============================================================ */
 
+/* ---------- Design tokens ---------- */
 :root {
-  --lime: #B8F338;
-  --bg: #0B0C0B;
+  --ink: #101613;            /* page background */
+  --ink-soft: #161d19;       /* card background */
+  --ink-card: #1a221d;       /* raised card background */
+  --paper: #f4efe6;          /* main text */
+  --paper-dim: #b9b3a6;      /* secondary text */
+  --emerald: #0a6b4f;        /* deep emerald, used for fills */
+  --emerald-bright: #2fbf8f; /* brighter emerald tint, readable on dark */
+  --line: rgba(244, 239, 230, 0.12);
+  --radius: 20px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* ---------- Base ---------- */
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  /* Anchor links land below the sticky header, not under it */
+  scroll-padding-top: 96px;
+}
+
 body {
-  background-color: #0B0C0B;
-  color: #F3F5F2;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.6;
+  /* 3D transforms must never create a horizontal scrollbar */
   overflow-x: hidden;
 }
 
 ::selection {
-  background: #B8F338;
-  color: #0B0C0B;
+  background: var(--emerald);
+  color: var(--paper);
 }
 
-/* Subtle background ambient grid & radial glow */
-.ambient-bg {
-  background-image:
-    radial-gradient(circle at 80% 12%, rgba(184, 243, 56, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 15% 65%, rgba(184, 243, 56, 0.035) 0%, transparent 45%);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #0B0C0B;
-}
-::-webkit-scrollbar-thumb {
-  background: #232724;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #B8F338;
+ul, ol {
+  list-style: none;
 }
 
-/* Floating 3D keyframe */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.2deg); }
-}
-.animate-float {
-  animation: floatSlow 6s ease-in-out infinite;
+.container {
+  width: min(1180px, 92%);
+  margin: 0 auto;
 }
 
-@keyframes pulseDot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(184, 243, 56, 0.6);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.15);
-    box-shadow: 0 0 0 6px rgba(184, 243, 56, 0);
-  }
-}
-.pulse-lime {
-  animation: pulseDot 2.4s infinite;
+/* Visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--emerald-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Scroll Reveal Animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--emerald);
+  color: var(--paper);
+  padding: 10px 18px;
+  z-index: 200;
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.delay-100 { transition-delay: 80ms; }
-.delay-200 { transition-delay: 160ms; }
-.delay-300 { transition-delay: 240ms; }
 
-/* Spotlight Card Effect */
-.spotlight-card {
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* ---------- Buttons (with 3D press depth) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  /* The bottom shadow is what gives the button its 3D thickness */
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.btn:active {
+  /* Pressed in: the button sinks and the shadow shrinks */
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.btn-solid {
+  background: var(--emerald);
+  color: var(--paper);
+}
+
+.btn-solid:hover {
+  background: #0d7d5c;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--emerald-bright);
+  color: var(--emerald-bright);
+}
+
+.btn-small {
+  min-height: 44px;
+  padding: 9px 20px;
+  font-size: 0.95rem;
+}
+
+.text-link {
+  color: var(--emerald-bright);
+  font-weight: 600;
+  display: inline-block;
+  padding: 6px 0;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16, 22, 19, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Added by script.js once the page scrolls */
+.site-header.scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding: 10px 0;
+}
+
+.logo-dot {
+  color: var(--emerald-bright);
+}
+
+.main-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  font-weight: 500;
+  color: var(--paper-dim);
+  padding: 10px 2px;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--paper);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Hamburger button — hidden on desktop */
+.menu-btn {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ink-soft);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.menu-btn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--paper);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Turn the two lines into an X when the menu is open */
+.menu-btn.open span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-btn.open span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ---------- Hero ---------- */
+.hero {
   position: relative;
-  overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  padding: 84px 0 64px;
+  /* Dimensional background: a soft emerald glow plus a faint grid.
+     The grid is two repeating gradients; script.js moves it slowly
+     for a parallax feel. */
+  background:
+    radial-gradient(720px 420px at 82% 0%, rgba(10, 107, 79, 0.35), transparent 65%),
+    radial-gradient(560px 380px at 8% 30%, rgba(10, 107, 79, 0.18), transparent 65%),
+    linear-gradient(rgba(244, 239, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 239, 230, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
 }
-.spotlight-card::before {
-  content: '';
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--paper-dim);
+  background: rgba(244, 239, 230, 0.04);
+}
+
+.badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald-bright);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(47, 191, 143, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(47, 191, 143, 0); }
+}
+
+.hero-eyebrow {
+  margin-top: 34px;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: var(--paper-dim);
+  font-weight: 500;
+}
+
+/* Oversized agency-style headline */
+.hero-title {
+  margin-top: 14px;
+  font-size: clamp(3rem, 10.5vw, 7.2rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Outlined word: transparent fill, paper-coloured stroke */
+.title-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--paper);
+}
+
+.hero-bottom {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.hero-intro {
+  max-width: 560px;
+  font-size: 1.12rem;
+  color: var(--paper-dim);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- 3D hero stage ---------- */
+/* perspective on the parent is what makes children look truly 3D */
+.hero-stage {
+  position: relative;
+  margin-top: 56px;
+  height: clamp(320px, 46vw, 460px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  perspective: 1100px;
+  background:
+    radial-gradient(560px 320px at 50% 55%, rgba(10, 107, 79, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(244, 239, 230, 0.03), transparent 40%),
+    var(--ink-soft);
+}
+
+#heroCanvas {
   position: absolute;
   inset: 0;
-  background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(184, 243, 56, 0.065), transparent 40%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-.spotlight-card:hover {
-  border-color: rgba(184, 243, 56, 0.28);
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7);
-}
-
-/* 3D Perspective Tilt Container */
-.tilt-card {
-  transform-style: preserve-3d;
-  transition: transform 0.2s ease-out;
-}
-
-/* Nav Link Active State */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 1.5px;
-  background-color: #B8F338;
-  transition: width 0.25s ease;
-}
-.nav-link:hover::after,
-.nav-link.active::after {
   width: 100%;
+  height: 100%;
+  display: block;
 }
-.nav-link.active {
-  color: #F3F5F2;
+
+/* Floating glass panels above the canvas, at different depths */
+.float-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 239, 230, 0.18);
+  background: rgba(26, 34, 29, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.panel-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.panel-sub {
+  font-size: 0.82rem;
+  color: var(--paper-dim);
+}
+
+/* Each panel floats at its own speed and depth */
+.panel-seatrelay {
+  top: 12%;
+  left: 6%;
+  animation: float-a 6s ease-in-out infinite;
+}
+
+.panel-pulsemesh {
+  top: 16%;
+  right: 6%;
+  animation: float-b 7.5s ease-in-out infinite;
+}
+
+.panel-querynest {
+  bottom: 12%;
+  left: 50%;
+  margin-left: -110px;
+  animation: float-a 8.5s ease-in-out infinite reverse;
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translateY(0) rotateX(6deg) rotateY(-8deg); }
+  50% { transform: translateY(-14px) rotateX(-4deg) rotateY(6deg); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translateY(0) rotateX(-6deg) rotateY(9deg); }
+  50% { transform: translateY(-18px) rotateX(5deg) rotateY(-6deg); }
+}
+
+/* ---------- Hero stats ---------- */
+.hero-stats {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  padding: 26px 22px 6px 0;
+}
+
+.stat + .stat {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--emerald-bright);
+}
+
+.stat-small {
+  font-size: 0.55em;
+  color: var(--paper-dim);
+  font-weight: 600;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--paper-dim);
+}
+
+/* ---------- Marquee ticker ---------- */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  background: var(--ink-soft);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 36px;
+  width: max-content;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  animation: marquee-move 26s linear infinite;
+}
+
+.marquee-star {
+  color: var(--emerald-bright);
+}
+
+/* The track holds two copies, so moving -50% loops seamlessly */
+@keyframes marquee-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 104px 0 20px;
+}
+
+.section-label {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--emerald-bright);
+}
+
+.section-title {
+  margin-top: 16px;
+  font-size: clamp(2.3rem, 6.5vw, 4.3rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.text-accent {
+  color: var(--emerald-bright);
+}
+
+.section-intro {
+  margin-top: 20px;
+  max-width: 640px;
+  font-size: 1.08rem;
+  color: var(--paper-dim);
+}
+
+/* Scroll reveal with 3D depth: cards start tilted back and
+   settle flat. script.js adds .visible when they enter view. */
+.reveal {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(14deg) translateY(42px);
+  transform-origin: center bottom;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0);
+}
+
+/* ---------- About ---------- */
+.about-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.12rem;
+  color: var(--paper-dim);
+  margin-bottom: 20px;
+}
+
+.north-star {
+  margin-top: 32px;
+  border-left: 3px solid var(--emerald-bright);
+  padding: 6px 0 6px 24px;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.north-star-label {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+  margin-bottom: 10px;
+}
+
+.about-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.info-card,
+.practice-card {
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.info-card:hover,
+.practice-card:hover {
+  border-color: rgba(47, 191, 143, 0.5);
+  transform: translateY(-4px);
+}
+
+.info-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+  margin-bottom: 8px;
+}
+
+.info-card h3,
+.practice-card h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.info-card p:last-child,
+.practice-card p {
+  color: var(--paper-dim);
+}
+
+/* ---------- What I Do / skills ---------- */
+.skills-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  /* Parent perspective gives the card tilt real depth */
+  perspective: 1200px;
+}
+
+.skill-card {
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease;
+  will-change: transform;
+}
+
+.skill-card:hover {
+  border-color: rgba(47, 191, 143, 0.5);
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.skill-number,
+.project-number {
+  font-weight: 800;
+  color: var(--emerald-bright);
+  letter-spacing: 0.04em;
+}
+
+.status-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+  border: 1px solid rgba(47, 191, 143, 0.45);
+  border-radius: 999px;
+  padding: 5px 13px;
+}
+
+.skill-card h3 {
+  font-size: 1.65rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  /* Layered depth while the card tilts (see script.js) */
+  transform: translateZ(34px);
+}
+
+.skill-card p {
+  color: var(--paper-dim);
+  margin-bottom: 22px;
+  transform: translateZ(22px);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  transform: translateZ(26px);
+}
+
+.tag-list li {
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--paper);
+  background: rgba(244, 239, 230, 0.04);
+}
+
+/* ---------- Projects ---------- */
+.project-card {
+  margin-top: 24px;
+  background: linear-gradient(160deg, var(--ink-card), var(--ink-soft) 55%);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(28px, 5vw, 48px);
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease;
+  will-change: transform;
+}
+
+#projects .container {
+  perspective: 1400px;
+}
+
+.project-card:hover {
+  border-color: rgba(47, 191, 143, 0.55);
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.project-meta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--paper-dim);
+  letter-spacing: 0.03em;
+}
+
+.project-title {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  transform: translateZ(44px);
+}
+
+.project-tagline {
+  margin-top: 12px;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--emerald-bright);
+  transform: translateZ(32px);
+}
+
+.project-text {
+  margin-top: 14px;
+  max-width: 760px;
+  color: var(--paper-dim);
+  font-size: 1.05rem;
+  transform: translateZ(24px);
+}
+
+.project-card .tag-list {
+  margin-top: 24px;
+}
+
+.project-credit {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--paper-dim);
+}
+
+.project-links {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  transform: translateZ(30px);
+}
+
+.practice-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.practice-card .text-link {
+  margin-top: 14px;
+}
+
+/* ---------- Journey timeline ---------- */
+.timeline {
+  margin-top: 52px;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  padding: 30px 6px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s ease, padding-left 0.25s ease;
+}
+
+.timeline-item:hover {
+  background: rgba(244, 239, 230, 0.025);
+  padding-left: 18px;
+}
+
+.timeline-date {
+  font-weight: 800;
+  color: var(--emerald-bright);
+  letter-spacing: 0.03em;
+  padding-top: 4px;
+}
+
+.timeline-item h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.timeline-item p {
+  color: var(--paper-dim);
+  max-width: 680px;
+}
+
+/* ---------- Contact ---------- */
+.contact-actions {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.copy-feedback {
+  font-weight: 600;
+  color: var(--emerald-bright);
+  min-height: 1.5em;
+}
+
+.social-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.social-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 104px;
+  justify-content: center;
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.social-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(47, 191, 143, 0.55);
+}
+
+.social-name {
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+.social-handle {
+  color: var(--paper-dim);
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list {
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-question {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--paper);
+  font-family: var(--font);
+  font-size: 1.12rem;
+  font-weight: 700;
+  padding: 20px 6px;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: var(--emerald-bright);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 400;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* Plus sign rotates into an X when open */
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: var(--emerald);
+}
+
+/* Answer height is animated by script.js for a smooth open/close */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faq-answer p {
+  padding: 0 6px 24px;
+  color: var(--paper-dim);
+  max-width: 760px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 104px;
+  border-top: 1px solid var(--line);
+  background: var(--ink-soft);
+}
+
+.footer-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 30px 0;
+  color: var(--paper-dim);
+}
+
+/* ---------- Custom cursor (desktop mouse only) ---------- */
+/* script.js creates this dot only on devices with a fine pointer */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--emerald-bright);
+  pointer-events: none;
+  z-index: 300;
+  transform: translate(-50%, -50%);
+  transition: width 0.18s ease, height 0.18s ease, background 0.18s ease;
+}
+
+.cursor-dot.grow {
+  width: 38px;
+  height: 38px;
+  background: rgba(47, 191, 143, 0.14);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 920px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat {
+    padding: 22px 18px 18px 0;
+  }
+
+  .stat + .stat {
+    padding-left: 18px;
+  }
+
+  .stat:nth-child(3) {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  .section {
+    padding-top: 76px;
+  }
+
+  .hero {
+    padding-top: 52px;
+  }
+
+  /* Mobile menu: nav becomes a dropdown panel under the header */
+  .menu-btn {
+    display: flex;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 4%;
+    right: 4%;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.5);
+    /* Hidden state */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .main-nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .main-nav a {
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+  }
+
+  .main-nav a:hover {
+    background: rgba(244, 239, 230, 0.05);
+  }
+
+  /* Keep the header tidy: hide the Email button, keep the hamburger */
+  .nav-actions .btn {
+    display: none;
+  }
+
+  .skills-grid,
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Floating panels shrink so they never cover the whole stage */
+  .float-panel {
+    padding: 10px 14px;
+  }
+
+  .panel-name {
+    font-size: 0.92rem;
+  }
+
+  .panel-sub {
+    font-size: 0.72rem;
+  }
+
+  .panel-seatrelay { left: 4%; top: 7%; }
+  .panel-pulsemesh { right: 4%; top: 34%; }
+  .panel-querynest { bottom: 7%; margin-left: -86px; }
+
+  .hero-buttons .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 460px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+/* If the user prefers less motion, turn off the heavy animation.
+   script.js also checks this and draws the 3D shape only once. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .float-panel,
+  .badge-dot {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .social-card,
+  .info-card,
+  .practice-card {
+    transition: none;
+  }
 }
